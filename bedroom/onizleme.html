@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Önizleme — Hangi Yatak Odasını Seçerdin? (16 sn)</title>
+<meta name="theme-color" content="#05060c">
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:radial-gradient(800px 500px at 50% 0%,#1b1633 0%,#05060c 62%);color:#fff7ea;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;padding:12px;overflow:hidden}
+  .stage{position:relative;width:min(100%,calc((100svh - 24px) * 9 / 16));max-width:460px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 26px 70px rgba(0,0,0,.65),0 0 0 1px rgba(255,247,234,.14),0 0 70px rgba(255,95,183,.12)}
+  video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+  .top{position:fixed;top:14px;left:0;right:0;display:flex;justify-content:center;pointer-events:none;z-index:3}
+  .pill{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;background:rgba(9,11,20,.72);border:1px solid rgba(255,247,234,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff7ea;text-decoration:none;font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px}
+  .pill b{color:#ffc53d}
+  .hint{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:12.5px;color:#b9b6c4;padding:0 16px;pointer-events:none}
+  .hint b{color:#ffc53d}
+  @media (max-width:480px){ .stage{border-radius:16px;width:min(100%,calc((100svh - 12px) * 9 / 16))} .top{top:8px} .hint{bottom:8px;font-size:11.5px} }
+</style>
+</head>
+<body>
+  <div class="top"><a class="pill" href="index.html"><b>●</b> Önizleme • Hangi Yatak Odasını Seçerdin? <span style="opacity:.65">→</span></a></div>
+  <div class="stage">
+    <video id="v" src="video.mp4" poster="kapak.jpg" controls playsinline autoplay muted loop preload="auto"></video>
+  </div>
+  <div class="hint">Sessiz başlar • <b>Ses için videoya dokun</b> • 16 sn</div>
+  <script>
+    (function(){
+      var v = document.getElementById('v');
+      // Try to start playback immediately; if the browser blocks it, show the native controls/poster.
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+    })();
+  </script>
+</body>
+</html>
